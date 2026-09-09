@@ -47,6 +47,26 @@ def subtract(a, b):
 # TODO: Add multiplication function
 
 # TODO: Add division function
+def divide(a, b):
+    """
+    Divide first number by second number.
+    
+    Args:
+        a (float): Dividend
+        b (float): Divisor
+        
+    Returns:
+        float: Quotient of a divided by b
+        
+    Raises:
+        TypeError: If inputs are not numbers
+        ValueError: If divisor is zero
+    """
+    validate_numbers(a, b)
+    if not is_safe_division(b):
+        raise ValueError("Cannot divide by zero")
+    result = a / b
+    return format_result(result)
 
 
 def main():
