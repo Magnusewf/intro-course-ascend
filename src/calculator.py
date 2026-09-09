@@ -44,7 +44,24 @@ def subtract(a, b):
     return format_result(result)
 
 
-# TODO: Add multiplication function
+def multiply(a, b):
+    """
+    Multiply two numbers together.
+    
+    Args:
+        a (float): First number
+        b (float): Second number
+        
+    Returns:
+        float: Product of a and b
+        
+    Raises:
+        TypeError: If inputs are not numbers
+    """
+    validate_numbers(a, b)
+    result = a * b
+    return format_result(result)
+
 
 # TODO: Add division function
 
@@ -54,17 +71,17 @@ def main():
     Simple interactive calculator for testing.
     """
     print("Simple Calculator")
-    print("Available operations: add, subtract")
+    print("Available operations: add, subtract,multiply")
     print("Type 'quit' to exit")
     
     while True:
-        operation = input("\nEnter operation (add/subtract/quit): ").lower().strip()
+        operation = input("\nEnter operation (add/subtract/multiply/quit): ").lower().strip()
         
         if operation == 'quit':
             print("Goodbye!")
             break
             
-        if operation not in ['add', 'subtract']:
+        if operation not in ['add', 'subtract', 'multiply']:
             print("Invalid operation. Please use 'add' or 'subtract'")
             continue
             
@@ -78,7 +95,11 @@ def main():
             elif operation == 'subtract':
                 result = subtract(a, b)
                 print(f"Result: {a} - {b} = {result}")
-                
+
+            elif operation == 'multiply':
+                result = multiply(a, b)
+                print(f"Result: {a} * {b} = {result}")
+   
         except ValueError:
             print("Please enter valid numbers")
         except TypeError as e:
